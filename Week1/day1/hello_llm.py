@@ -16,8 +16,7 @@ role="user"
 prompt="Do you know virat kohli?"
 messages={
     "role" : role,
-    "content": prompt
+    "prompt": prompt
 }
 messages = [messages]
-response = client.chat.completions.create(model=model, messages=messages)
-print(response.choices[0].message.content)
+print(messages)

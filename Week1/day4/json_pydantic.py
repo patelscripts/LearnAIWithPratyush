@@ -42,4 +42,13 @@ messages={
 }
 messages = [message_system, messages]
 response = client.chat.completions.create(model=model, messages=messages, temperature=1, response_format=response_format)
-print(response.choices[0].message.content)
+answer=response.choices[0].message.content
+print(answer)
+
+# isko padhte kaise hai
+import json
+raw_json = answer
+data_file=json.loads(raw_json)
+ticket=Ticket(**data_file)
+print(ticket.name)
+print(ticket.email)
